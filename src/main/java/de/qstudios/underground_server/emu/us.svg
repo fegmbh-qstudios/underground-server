@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #A8241C; }
+      .roundel-red { fill: #D62613; stroke: #FFF3DB; stroke-width: 4; }
+      .roundel-blue { fill: #132C59; stroke: #FFF3DB; stroke-width: 4; }
+      .text-cream { fill: #FFF3DB; font-family: 'Johnston', 'Gill Sans', 'Helvetica Neue', sans-serif; font-weight: bold; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="800" height="800" class="bg" />
+
+  <g id="roundel">
+    <circle cx="400" cy="310" r="145" class="roundel-red" />
+    <circle cx="400" cy="310" r="85" fill="#A8241C" stroke="#FFF3DB" stroke-width="4" />
+    
+    <rect x="175" y="250" width="450" height="82" class="roundel-blue" />
+    
+    <text x="400" y="308" class="text-cream" font-size="47" letter-spacing="3">UNDERGROUND</text>
+  </g>
+
+  <g id="title-text">
+    <text x="400" y="580" class="text-cream" font-size="78" letter-spacing="2">UNDERGROUND</text>
+    <text x="400" y="685" class="text-cream" font-size="82" letter-spacing="4">SIMULATOR</text>
+  </g>
+</svg>
