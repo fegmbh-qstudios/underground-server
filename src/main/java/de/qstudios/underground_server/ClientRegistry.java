@@ -32,15 +32,25 @@ public class ClientRegistry {
         }
         return null;
     }
+
     public static ArrayList<Client> getClientsByName(String name) {
-        ArrayList<Client> clientsL = new ArrayList<>() {};
-                for (Map.Entry<Channel, Client> entry : clients.entrySet()) {
+        ArrayList<Client> clientsL = new ArrayList<>() {
+        };
+        for (Map.Entry<Channel, Client> entry : clients.entrySet()) {
             if (entry.getValue().getName().equals(name)) {
                 clientsL.add(entry.getValue());
                 continue;
             }
             continue;
         }
-        return  clientsL;
+        return clientsL;
+    }
+
+    public static ArrayList<Client> getAll() {
+        ArrayList<Client> clienz = new ArrayList<>();
+        for (Map.Entry<Channel, Client> entry : clients.entrySet()) {
+            clienz.add(entry.getValue());
+        }
+        return clienz;
     }
 }

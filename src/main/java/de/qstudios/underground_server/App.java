@@ -22,7 +22,7 @@ public class App {
 
             ChannelFuture future = bootstrap.bind(port).sync();
             System.out.println("Server läuft auf Port " + port);
-
+            Thread.ofVirtual().start(new ConsoleReader(future.channel()));
             future.channel().closeFuture().sync();
         } finally {
             bossGroup.shutdownGracefully();
