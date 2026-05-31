@@ -18,4 +18,6 @@ public interface ServerMod extends ModfileImplementation {
     void onGameStart(String username);
 
     void onEnable();
+
+    void onServerQuit();
 }

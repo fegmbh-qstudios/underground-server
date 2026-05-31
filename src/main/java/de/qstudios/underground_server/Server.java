@@ -20,6 +20,7 @@ public class Server extends ChannelInitializer<SocketChannel> {
     @Override
     protected void initChannel(SocketChannel ch) {
         // ✅ WICHTIG: Encoder/Decoder hinzufügen
+        ch.pipeline().addLast(new io.netty.handler.codec.LineBasedFrameDecoder(1024));
         ch.pipeline().addLast(new StringDecoder(StandardCharsets.UTF_8));
         ch.pipeline().addLast(new StringEncoder(StandardCharsets.UTF_8));
         ch.pipeline().addLast(new SimpleChannelInboundHandler<String>() {

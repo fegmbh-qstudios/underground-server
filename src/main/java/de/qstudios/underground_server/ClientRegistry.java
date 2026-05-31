@@ -53,4 +53,5 @@ public class ClientRegistry {
         }
         return clienz;
     }
+    public static Map<Channel, Client> getMap() {return clients;}
 }

@@ -77,13 +77,20 @@ public class TestClient {
                     });
 
             ChannelFuture future = bootstrap.connect(host, port).sync();
-            
-            // ConsoleReader muss natürlich im selben Package existieren oder importiert sein
-            new Thread(new ConsoleReader(future.channel())).start();
-            
+            Thread.ofVirtual().start(() -> {
+                try (java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(System.in))) {
+                    String line;
+                    while ((line = reader.readLine()) != null) {
+                        future.channel().writeAndFlush(line + "\n");
+                    }
+                } catch (java.io.IOException e) {
+                    e.printStackTrace();
+                }
+            });
             future.channel().closeFuture().sync();
         } finally {
             group.shutdownGracefully();
         }
     }
+    public static void shutdown() {}
 }

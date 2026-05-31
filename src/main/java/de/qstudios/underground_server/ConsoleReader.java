@@ -2,7 +2,9 @@ package de.qstudios.underground_server;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.ParseResults;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import io.netty.channel.Channel;
 import org.jline.reader.Candidate;
@@ -13,6 +15,7 @@ import org.jline.terminal.Terminal;
 import org.jline.terminal.TerminalBuilder;
 
 import java.io.IOException;
+import java.util.Map;
 
 public class ConsoleReader implements Runnable {
 
@@ -47,8 +50,39 @@ public class ConsoleReader implements Runnable {
         }));
         dispatcher.register(LiteralArgumentBuilder.<Channel>literal("help").executes(context -> {
             System.out.println("===Underground Server Hilfe===");
+            System.out.println(" - list: Listet verbundene Spieler auf.");
+            System.out.println(" - quit: Beendet den Server.");
             return 0;
         }));
+        // Der neue Kick-Befehl
+        dispatcher.register(
+                LiteralArgumentBuilder.<Channel>literal("kick")
+                        .then(RequiredArgumentBuilder.<Channel, String>argument("spieler", StringArgumentType.word())
+                                .executes(context -> {
+                                    String targetName = StringArgumentType.getString(context, "spieler");
+                                    Channel targetChannel = null;
+
+                                    // Suche den Channel des Spielers anhand des Namens in der Registry
+                                    for (Map.Entry<Channel, Client> entry : ClientRegistry.getMap().entrySet()) {
+                                        if (entry.getValue().getName().equalsIgnoreCase(targetName)) {
+                                            targetChannel = entry.getKey();
+                                            break;
+                                        }
+                                    }
+
+                                    if (targetChannel != null) {
+                                        System.out.println("Spieler " + targetName + " wurde gekickt.");
+                                        // Optional: Dem Client noch eine Nachricht schicken, bevor die Verbindung
+                                        // gekappt wird
+                                        targetChannel.writeAndFlush("Du wurdest vom Server gekickt.\n");
+                                        targetChannel.close();
+                                        return 1;
+                                    } else {
+                                        System.out
+                                                .println("Fehler: Spieler '" + targetName + "' wurde nicht gefunden.");
+                                        return 0;
+                                    }
+                                })));
 
         return dispatcher;
     }

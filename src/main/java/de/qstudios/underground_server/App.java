@@ -6,12 +6,10 @@ import io.netty.channel.nio.NioEventLoopGroup;
 import io.netty.channel.socket.nio.NioServerSocketChannel;
 
 public class App {
-
+    private static EventLoopGroup bossGroup = new NioEventLoopGroup();
+    private static EventLoopGroup workerGroup = new NioEventLoopGroup();
     public static void main(String[] args) throws InterruptedException {
         int port = 25565;
-
-        EventLoopGroup bossGroup = new NioEventLoopGroup();
-        EventLoopGroup workerGroup = new NioEventLoopGroup();
 
         try {
             ServerBootstrap bootstrap = new ServerBootstrap();
@@ -25,13 +23,22 @@ public class App {
             Thread.ofVirtual().start(new ConsoleReader(future.channel()));
             future.channel().closeFuture().sync();
         } finally {
-            bossGroup.shutdownGracefully();
-            workerGroup.shutdownGracefully();
+            shutdown();
+
         }
     }
-
     public static void handleGameInput(Client client, String input, Channel clientChannel, String[] args) {
 
         NetworkHandler.handleInput(client, input, clientChannel, args);
     }
+        public static void shutdown() {
+            for (Client c : ClientRegistry.getAll()) {
+                ClientRegistry.getByName(c).writeAndFlush("Server wird heruntergefahren!");
+                ClientRegistry.getByName(c).close();
+            }
+            ModLauncher.launchAllModsJSON("onServerQuit");
+                        bossGroup.shutdownGracefully();
+            workerGroup.shutdownGracefully();
+            System.out.println("Thank you and goodbye!");
+        }
 }
