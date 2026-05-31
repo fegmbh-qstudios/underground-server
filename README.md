@@ -22,9 +22,9 @@ Das System ist effizient gelöst: Es werden keine reinen Strings verschickt (was
 ### Zukunftsfragen: Neue Features & Versionen
 Falls ein neues Feature hinzugefügt wird, das der Server noch nicht kennt, gibt es aktuell zwei Lösungsansätze:
 
-1.  **Eigene Übersetzungs-JSON:** Jede Version erhält eine eigene Datei (beim Client gespeichert). Das ist zwar aufwendiger, funktioniert aber fast immer.
+1.  **Eigene Übersetzungs-JSON:** Jede Version erhält eine eigene Datei für jede Version (beim Client gespeichert). Das ist zwar aufwendiger, funktioniert aber immer.
 2.  **Version-Locking:** Jede Version hat eine fest korrespondierende Server-Version. 
-    * *Hinweis:* Auf [Anfrage](mailto:info@wiki.deepslatesmp.de) ließe sich sicher ein Weg finden, Client oder Server so zu modifizieren, dass mehrere Versionen erlaubt sind – ähnlich wie bei [ViaVersion](https://viaversionproject.com), das auch im [DeepslateSMP](https://deepslatesmp.de) Netzwerk zum Einsatz kommt.
+    * *Hinweis:* Auf [Anfrage](mailto:info@wiki.deepslatesmp.de)  würde ich Leute unterstßtzen, die eine Mod machen würden, so ließe sich sicher ein Weg finden, Client oder Server so zu modifizieren, dass mehrere Versionen erlaubt sind; quasi eine Mischung durch ersetzen o.ä.
 
 Die erste Möglichkeit könnte sogar **Runtime-Updates** unterstützen: Wenn das Spiel gestartet wird und ein Update verfügbar ist, wird es direkt heruntergeladen. Eine echte *Dynamische Resource (WOW!!)™*.
 
