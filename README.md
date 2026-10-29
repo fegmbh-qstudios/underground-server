@@ -8,7 +8,7 @@
 ### Die Fakten
 * **Sprache:** Java
 * **Framework:** [Netty](https://netty.io)
-* **Mod-Support:** JA!!! | [Mehr erfahren](https://wiki.deepslatesmp.de/index.php/Modding_des_Underground_Simulator_Server)
+* **Mod-Support:** JA!!! | [Mehr erfahren](https://us-wiki.rrgames.org/index.php/Modding_des_Underground_Simulator_Server)
 * **Architektur:** Server-Client
 
 ### Versionierung & Kompatibilität
@@ -24,7 +24,7 @@ Falls ein neues Feature hinzugefügt wird, das der Server noch nicht kennt, gibt
 
 1.  **Eigene Übersetzungs-JSON:** Jede Version erhält eine eigene Datei für jede Version (beim Client gespeichert). Das ist zwar aufwendiger, funktioniert aber immer.
 2.  **Version-Locking:** Jede Version hat eine fest korrespondierende Server-Version. 
-    * *Hinweis:* Auf [Anfrage](mailto:info@wiki.deepslatesmp.de)  würde ich Leute unterstßtzen, die eine Mod machen würden, so ließe sich sicher ein Weg finden, Client oder Server so zu modifizieren, dass mehrere Versionen erlaubt sind; quasi eine Mischung durch ersetzen o.ä.
+    * *Hinweis:* Auf [Anfrage](mailto:info@wiki.deepslatesmp.de)  würde ich Leute unterstützen, die eine Mod machen würden, so ließe sich sicher ein Weg finden, Client oder Server so zu modifizieren, dass mehrere Versionen erlaubt sind; quasi eine Mischung durch ersetzen o.ä.
 
 Die erste Möglichkeit könnte sogar **Runtime-Updates** unterstützen: Wenn das Spiel gestartet wird und ein Update verfügbar ist, wird es direkt heruntergeladen. Eine echte *Dynamische Resource (WOW!!)™*.
 
